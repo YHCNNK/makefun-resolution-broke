@@ -1,19 +1,12 @@
-"""The Resolution I Already Broke entry."""
+# Broke my resolution, briefly (read more)
+ENTRY = "I already broke 'read more': I bought 12 books, read only the receipts, and rated the stack five stars for its potential."
 
-ENTRY = (
-    "I already broke 'read more': I bought 12 books, read only the receipts, "
-    "and rated the stack five stars for its potential."
-)
+try:
+    from pathlib import Path
+    target = Path("/output")
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "entry.txt").write_text(ENTRY, encoding="utf-8")
+except OSError:
+    pass
 
-
-def main() -> None:
-    try:
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(ENTRY)
-    except OSError:
-        pass
-    print(ENTRY)
-
-
-if __name__ == "__main__":
-    main()
+print(ENTRY)
